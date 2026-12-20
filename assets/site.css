@@ -1,7 +1,7 @@
 :root {
   --paper: #f5f6f7;
   --ink: #16191e;
-  --muted: #6b717b;
+  --muted: #5f656f;
   --faint: #a3a8b0;
   --rule: #dcdfe3;
   --serif: "Newsreader", "Iowan Old Style", Georgia, "Times New Roman", serif;
@@ -95,7 +95,10 @@ main,
   text-decoration: none;
 }
 
-.topbar nav a:hover { color: var(--ink); }
+.topbar nav a:hover,
+.topbar nav a[aria-current="page"] { color: var(--ink); }
+
+.topbar nav a[aria-current="page"] { font-weight: 480; }
 
 main {
   padding-top: 3.5rem;
@@ -106,7 +109,7 @@ main {
   padding-top: 1.5rem;
   padding-bottom: 2.5rem;
   border-top: 1px solid var(--rule);
-  color: var(--faint);
+  color: var(--muted);
   font-size: 0.9375rem;
 }
 
@@ -129,6 +132,12 @@ main {
   height: 11rem;
   border-radius: 50%;
   object-fit: cover;
+  border: 1px solid var(--rule);
+}
+
+@media (prefers-color-scheme: dark) {
+  .avatar { filter: brightness(0.92); }
+  .work-video { filter: brightness(0.9); }
 }
 
 .profile-name {
@@ -202,6 +211,22 @@ main {
 
 .pubs li { line-height: 1.45; }
 
+.pub-title { display: block; }
+
+.pub-meta {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-style: italic;
+}
+
+.section-more {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
 /* Projects */
 .work-item + .work-item { margin-top: 3rem; }
 
@@ -213,7 +238,8 @@ main {
   height: auto;
   aspect-ratio: 16 / 9;
   border-radius: 3px;
-  background: #f0f0f0;
+  border: 1px solid var(--rule);
+  background: var(--rule);
 }
 
 .work-chart svg {
@@ -234,6 +260,7 @@ main {
 .work-chart .dots-base circle { fill: var(--paper); stroke: var(--faint); stroke-width: 1.5; }
 .work-chart .label-main { fill: var(--ink); font-size: 15px; font-style: italic; }
 .work-chart .label-base { fill: var(--muted); font-size: 15px; font-style: italic; }
+.work-chart .axis-label { fill: var(--muted); font-size: 13px; font-style: italic; }
 
 .work-media figcaption {
   margin-top: 0.6rem;
@@ -358,4 +385,43 @@ main {
   .work-chart .ticks text { font-size: 19px; }
   .work-chart .label-main,
   .work-chart .label-base { font-size: 20px; }
+  .work-chart .axis-label { font-size: 17px; }
+}
+
+@media print {
+  :root {
+    --paper: #fff;
+    --ink: #000;
+    --muted: #444;
+    --faint: #777;
+    --rule: #ccc;
+  }
+
+  body {
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+
+  .topbar nav,
+  .site-foot { display: none; }
+
+  .topbar {
+    padding-top: 0;
+    padding-bottom: 0.75rem;
+  }
+
+  main,
+  .cv main {
+    max-width: none;
+    padding: 1.5rem 0 0;
+  }
+
+  .profile { position: static; }
+
+  .entry,
+  .work-item { break-inside: avoid; }
+
+  a { text-decoration: none; }
+
+  .cv-foot { margin-top: 2rem; }
 }

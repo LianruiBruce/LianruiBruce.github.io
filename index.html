@@ -39,9 +39,16 @@ redirect_from:
     <section id="publications" aria-labelledby="pub-title">
       <h2 id="pub-title">Publications</h2>
       <ul class="pubs">
-        <li>Who Should We Listen to More? Welfare-Aware Preference Acquisition for Pluralistic Alignment</li>
-        <li>BRIGADE: Bayesian Runtime Inference Guiding Agentic DAG Execution</li>
+        <li>
+          <span class="pub-title">Who Should We Listen to More? Welfare-Aware Preference Acquisition for Pluralistic Alignment</span>
+          <span class="pub-meta">NeurIPS 2026 Workshop (Poster)</span>
+        </li>
+        <li>
+          <span class="pub-title">BRIGADE: Bayesian Runtime Inference Guiding Agentic DAG Execution</span>
+          <span class="pub-meta">Preprint, 2026 · Co-first author</span>
+        </li>
       </ul>
+      <p class="section-more"><a href="/cv/#cv-papers">Summaries in CV</a></p>
     </section>
 
     <section class="work" id="projects" aria-labelledby="work-title">
@@ -52,40 +59,44 @@ redirect_from:
       <video class="work-video" src="/images/work/humanoid-jump-shot.mp4" poster="/images/work/humanoid-jump-shot.jpg" width="960" height="540" autoplay muted loop playsinline preload="metadata" aria-label="A simulated Unitree G1 humanoid takes jump shots at a basketball hoop"></video>
     </figure>
     <p class="work-title"><a href="https://github.com/LianruiBruce/humanoid-basketball">Humanoid basketball</a></p>
-    <p class="work-note">A simulated Unitree G1 learns a whole-body jump shot by imitating human motion capture with reinforcement learning. It makes 62% from the free-throw line.</p>
+    <p class="work-note">A simulated Unitree G1 learns a whole-body jump shot by imitating human motion capture with reinforcement learning. In simulation, it makes 62% on jump shots and 53% from the free-throw line.</p>
   </article>
 
   <article class="work-item">
     <figure class="work-media work-chart">
-      <svg viewBox="0 0 480 200" role="img" aria-labelledby="chart-desc">
+      <svg viewBox="0 0 480 232" role="img" aria-labelledby="chart-desc">
         <desc id="chart-desc">Searches per question at five search prices. The untrained agent stays near 1.2 searches at every price. The trained agent searches 2.5 times when searching is free and stops searching once the price reaches 0.2.</desc>
-        <g class="grid">
-          <line x1="36" x2="460" y1="20" y2="20"/>
-          <line x1="36" x2="460" y1="70" y2="70"/>
-          <line x1="36" x2="460" y1="120" y2="120"/>
-          <line class="axis" x1="36" x2="460" y1="170" y2="170"/>
+        <text class="axis-label" x="36" y="12">searches / question</text>
+        <g transform="translate(0, 14)">
+          <g class="grid">
+            <line x1="36" x2="460" y1="20" y2="20"/>
+            <line x1="36" x2="460" y1="70" y2="70"/>
+            <line x1="36" x2="460" y1="120" y2="120"/>
+            <line class="axis" x1="36" x2="460" y1="170" y2="170"/>
+          </g>
+          <g class="ticks">
+            <text x="24" y="25" text-anchor="end">3</text>
+            <text x="24" y="75" text-anchor="end">2</text>
+            <text x="24" y="125" text-anchor="end">1</text>
+            <text x="24" y="175" text-anchor="end">0</text>
+            <text x="36" y="193" text-anchor="middle">0</text>
+            <text x="106.7" y="193" text-anchor="middle">.05</text>
+            <text x="177.3" y="193" text-anchor="middle">.1</text>
+            <text x="318.7" y="193" text-anchor="middle">.2</text>
+            <text x="460" y="193" text-anchor="middle">.3</text>
+          </g>
+          <polyline class="line-base" points="36,110.5 106.7,105.5 177.3,107 318.7,107.5 460,107.5"/>
+          <polyline class="line-main" points="36,43 106.7,91 177.3,114 318.7,170 460,170"/>
+          <g class="dots-base">
+            <circle cx="36" cy="110.5" r="3"/><circle cx="106.7" cy="105.5" r="3"/><circle cx="177.3" cy="107" r="3"/><circle cx="318.7" cy="107.5" r="3"/><circle cx="460" cy="107.5" r="3"/>
+          </g>
+          <g class="dots-main">
+            <circle cx="36" cy="43" r="3.5"/><circle cx="106.7" cy="91" r="3.5"/><circle cx="177.3" cy="114" r="3.5"/><circle cx="318.7" cy="170" r="3.5"/><circle cx="460" cy="170" r="3.5"/>
+          </g>
+          <text class="label-main" x="50" y="40">trained</text>
+          <text class="label-base" x="460" y="95" text-anchor="end">untrained</text>
         </g>
-        <g class="ticks">
-          <text x="24" y="25" text-anchor="end">3</text>
-          <text x="24" y="75" text-anchor="end">2</text>
-          <text x="24" y="125" text-anchor="end">1</text>
-          <text x="24" y="175" text-anchor="end">0</text>
-          <text x="36" y="193" text-anchor="middle">0</text>
-          <text x="106.7" y="193" text-anchor="middle">.05</text>
-          <text x="177.3" y="193" text-anchor="middle">.1</text>
-          <text x="318.7" y="193" text-anchor="middle">.2</text>
-          <text x="460" y="193" text-anchor="middle">.3</text>
-        </g>
-        <polyline class="line-base" points="36,110.5 106.7,105.5 177.3,107 318.7,107.5 460,107.5"/>
-        <polyline class="line-main" points="36,43 106.7,91 177.3,114 318.7,170 460,170"/>
-        <g class="dots-base">
-          <circle cx="36" cy="110.5" r="3"/><circle cx="106.7" cy="105.5" r="3"/><circle cx="177.3" cy="107" r="3"/><circle cx="318.7" cy="107.5" r="3"/><circle cx="460" cy="107.5" r="3"/>
-        </g>
-        <g class="dots-main">
-          <circle cx="36" cy="43" r="3.5"/><circle cx="106.7" cy="91" r="3.5"/><circle cx="177.3" cy="114" r="3.5"/><circle cx="318.7" cy="170" r="3.5"/><circle cx="460" cy="170" r="3.5"/>
-        </g>
-        <text class="label-main" x="50" y="40">trained</text>
-        <text class="label-base" x="460" y="95" text-anchor="end">untrained</text>
+        <text class="axis-label" x="248" y="227" text-anchor="middle">price per search</text>
       </svg>
       <figcaption>Searches per question as the price of one search rises.</figcaption>
     </figure>
